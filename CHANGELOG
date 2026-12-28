@@ -7,6 +7,7 @@ Fixed:
 - Fixed #887: False positive in `UnusedPrivateField` for a field that is only read through simple string interpolation, such as `"$this->name"`, `"$this?->name"` or the same inside a heredoc.
 - Fixed #714: False positive in `UndefinedVariable` for an indexed static property of another class, such as `Foo::$name[...]` or `parent::$name[...]`.
 - Fixed #910: False positive in `MissingImport` for a class of the global namespace used in code without a namespace, where a use statement has no effect.
+- Fixed #240: False positive in `UnusedPrivateMethod` and `UnusedPrivateField` for a private static member that is only used through the name of its own class in code with a namespace, such as `Foo::bar()` or `Foo::$bar`.
 
 Deprecated:
 

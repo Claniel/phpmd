@@ -223,7 +223,7 @@ final class UnusedPrivateMethod extends AbstractRule implements ClassAware
             $owner->isInstanceOf(ASTMethodPostfix::class) ||
             $owner->isInstanceOf(ASTSelfReference::class) ||
             $owner->isInstanceOf(ASTStaticReference::class) ||
-            strcasecmp($owner->getImage(), $class->getImage()) === 0
+            $class->isNamed($owner->getImage())
         );
     }
 
@@ -358,11 +358,6 @@ final class UnusedPrivateMethod extends AbstractRule implements ClassAware
 
     private function representCurrentClassName(ClassNode $class, string $name): bool
     {
-        return in_array($name, [
-            'self',
-            'static',
-            $class->getImage(),
-            $class->getFullQualifiedName(),
-        ], true);
+        return in_array($name, ['self', 'static'], true) || $class->isNamed($name);
     }
 }

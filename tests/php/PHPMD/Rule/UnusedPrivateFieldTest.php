@@ -58,6 +58,13 @@ class UnusedPrivateFieldTest extends AbstractTestCase
         $rule->apply($this->getClass());
     }
 
+    public function testRuleAppliesWhenStaticFieldWithSameNameIsAccessedOnClassWithSameNameInOtherNamespace(): void
+    {
+        $rule = new UnusedPrivateField();
+        $rule->setReport($this->getReportWithOneViolation());
+        $rule->apply($this->getClass());
+    }
+
     public function testRuleAppliesWhenStaticFieldWithSameNameIsAccessedOnParent(): void
     {
         $rule = new UnusedPrivateField();
@@ -141,6 +148,13 @@ class UnusedPrivateFieldTest extends AbstractTestCase
     }
 
     public function testRuleDoesNotApplyToClassNameAccessedPrivateField(): void
+    {
+        $rule = new UnusedPrivateField();
+        $rule->setReport($this->getReportWithNoViolation());
+        $rule->apply($this->getClass());
+    }
+
+    public function testRuleDoesNotApplyToClassNameAccessedPrivateFieldInNamespace(): void
     {
         $rule = new UnusedPrivateField();
         $rule->setReport($this->getReportWithNoViolation());

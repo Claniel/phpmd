@@ -242,7 +242,7 @@ final class UnusedPrivateField extends AbstractRule implements ClassAware
         return (
             $owner->isInstanceOf(ASTSelfReference::class) ||
             strcasecmp($owner->getImage(), '$this') === 0 ||
-            strcasecmp($owner->getImage(), $class->getImage()) === 0
+            $class->isNamed($owner->getImage())
         );
     }
 

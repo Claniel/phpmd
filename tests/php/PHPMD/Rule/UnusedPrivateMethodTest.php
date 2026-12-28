@@ -62,6 +62,13 @@ class UnusedPrivateMethodTest extends AbstractTestCase
         $rule->apply($this->getClass());
     }
 
+    public function testRuleAppliesWhenMethodIsReferencedOnClassWithSameNameInOtherNamespace(): void
+    {
+        $rule = new UnusedPrivateMethod();
+        $rule->setReport($this->getReportWithOneViolation());
+        $rule->apply($this->getClass());
+    }
+
     public function testRuleAppliesWhenPropertyWithSimilarNameIsReferenced(): void
     {
         $rule = new UnusedPrivateMethod();
@@ -137,6 +144,13 @@ class UnusedPrivateMethodTest extends AbstractTestCase
     }
 
     public function testRuleDoesNotApplyToClassNameReferencedMethod(): void
+    {
+        $rule = new UnusedPrivateMethod();
+        $rule->setReport($this->getReportWithNoViolation());
+        $rule->apply($this->getClass());
+    }
+
+    public function testRuleDoesNotApplyToClassNameReferencedMethodInNamespace(): void
     {
         $rule = new UnusedPrivateMethod();
         $rule->setReport($this->getReportWithNoViolation());

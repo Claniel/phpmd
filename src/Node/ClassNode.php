@@ -27,4 +27,18 @@ use PDepend\Source\AST\ASTClass;
  */
 class ClassNode extends AbstractTypeNode
 {
+    /**
+     * Checks if the given name refers to this class. In code with a namespace
+     * PDepend resolves the class names: inside of <b>App\Foo</b> the reference
+     * in <b>Foo::bar()</b> has the image <b>App\Foo</b>.
+     *
+     * @internal
+     */
+    public function isNamed(string $name): bool
+    {
+        return (
+            strcasecmp($name, $this->getImage()) === 0 ||
+            strcasecmp(ltrim($name, '\\'), ltrim($this->getFullQualifiedName(), '\\')) === 0
+        );
+    }
 }
